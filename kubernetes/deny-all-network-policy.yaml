@@ -1,0 +1,11 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-ingress-to-nginx
+spec:
+  podSelector:
+    matchLabels:
+      app: nginx # Apply this policy to Pods with the label app: nginx
+  policyTypes:
+    - Ingress
+  ingress: [] # An empty ingress list means no ingress traffic is allowed
