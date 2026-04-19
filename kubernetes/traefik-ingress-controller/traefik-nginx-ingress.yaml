@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nginx-traefik-ingress
+  annotations:
+    # Traefik specific annotations can go here if needed,
+    # but for basic routing, the IngressClass is enough.
+    # For example, to enable Traefik dashboard access:
+    # traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+spec:
+  ingressClassName: traefik # This tells Kubernetes to use the Traefik Ingress Controller
+  rules:
+  - host: nginx.traefik.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: nginx-clusterip-service # Route to our existing Nginx ClusterIP Service
+            port:
+              number: 80

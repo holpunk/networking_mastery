@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nginx-haproxy-ingress
+  annotations:
+    # HAProxy Ingress Controller specific annotations can go here if needed.
+    # For example, to set a custom timeout:
+    # haproxy-ingress.github.io/timeout-server: "30s"
+spec:
+  ingressClassName: haproxy # This tells Kubernetes to use the HAProxy Ingress Controller
+  rules:
+  - host: nginx.haproxy.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: nginx-clusterip-service # Route to our existing Nginx ClusterIP Service
+            port:
+              number: 80
